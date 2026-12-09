@@ -23,13 +23,14 @@
 
 ### 1. 閲覧者ごとのアカウントと、即時の失効
 
-`middleware.ts`、`lib/auth.ts`、`lib/users.ts`、`app/api/login/route.ts`、`scripts/manage-users.mjs`
+`middleware.ts`、`lib/auth.ts`、`lib/users.ts`、`lib/safe-path.ts`、`app/api/login/route.ts`、`scripts/manage-users.mjs`
 
 - アカウントは閲覧者ごとに発行し、Vercel Edge Config に置きます（scrypt のハッシュ、ソルト、期限）。
 - ログインすると、署名つきの JWT（`jose`、HS256）をセッション Cookie に入れます。期限は、30日とアカウントの期限の短いほうです。
 - middleware がリクエストのたびにアカウントの有無を確かめます。アカウントを消すと、発行済みのセッションもその場で使えなくなります。
 - Edge Config に届かないときは、通さない側に倒します。
 - 存在しない ID でも同じ計算（scrypt）を行い、応答時間から ID の有無が分からないようにしています。
+- ログイン後の戻り先は、URL として解決して、同じサイトのパスだけを通します。「`/` で始まる」だけの確認では、`/\evil.com` のような値で外部のサイトへ飛ばせるためです。
 
 ### 2. お問い合わせフォーム
 
@@ -61,7 +62,7 @@
 
 `tests/`、`.github/workflows/ci.yml`、`vercel.json`
 
-- 認証（JWT の往復・改ざん・期限切れ）、middleware の振り分け、ログインとログアウト、お問い合わせの API、秘匿モードをテストしています。
+- 認証（JWT の往復・改ざん・期限切れ）、middleware の振り分け、ログインとログアウト、ログイン後の戻り先、お問い合わせの API、秘匿モードをテストしています。
 - GitHub Actions（lint、Prettier、ビルド、テスト）と、Vercel のビルド（テストを含む）の両方で確かめます。
 
 ## 開発の進め方
