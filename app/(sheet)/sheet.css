@@ -1,0 +1,454 @@
+:root {
+  --ink: #1a2333;
+  --sub: #5a6578;
+  --accent: #2456d6;
+  --accent-soft: #eef3fd;
+  --line: #e3e7ee;
+  --bg: #ffffff;
+  --star: #2456d6;
+  --star-off: #ccd4e0;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family:
+    "ryo-gothic-plusn", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", "Yu Gothic", sans-serif;
+  color: var(--ink);
+  background: #f4f5f8;
+  line-height: 1.55;
+  font-size: 12.5px;
+}
+.sheet {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: var(--bg);
+  padding: 12mm 13mm;
+}
+@media print {
+  body {
+    background: #fff;
+  }
+  .sheet {
+    max-width: none;
+    margin: 0;
+    /* 上下の余白は@page側（各ページに効く）で確保するため左右のみ */
+    padding: 0 10mm;
+  }
+}
+/* 上下余白は各印刷ページに適用される（改ページ後がきわきわで始まるのを防ぐ） */
+@page {
+  size: A4;
+  margin: 12mm 0;
+}
+
+/* 改ページ位置の制御。案件カード（.work）の分割禁止は下の .work 側に持たせている */
+@media print {
+  /* 章見出しがページ末尾に取り残されて中身だけ次ページ、を防ぐ */
+  h2.sec {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  /* 表は行単位で守る。表全体を avoid にすると入り切らないとき大きな空白が出る */
+  .startable tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* 段落・箇条書きが1行だけ千切れて次ページに残るのを防ぐ */
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
+  }
+}
+
+header.doc {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+/* 冒頭の1行目: 左に肩書き、右上に「◯年◯月◯日現在」 */
+.headtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.kicker {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  margin-bottom: 4px;
+}
+.asof {
+  font-size: 11.5px;
+  color: var(--sub);
+  white-space: nowrap;
+}
+h1 {
+  font-size: 25px;
+  font-weight: 800;
+}
+h1 .en {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+  margin-left: 10px;
+}
+.headmeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--sub);
+}
+.headmeta strong {
+  color: var(--ink);
+}
+
+.lede {
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+.lede strong {
+  color: var(--accent);
+}
+.lede p + p {
+  margin-top: 6px;
+}
+
+h2.sec {
+  font-size: 14.5px;
+  font-weight: 800;
+  border-left: 4px solid var(--accent);
+  padding-left: 9px;
+  margin: 20px 0 10px;
+}
+h2.sec .note {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--sub);
+  margin-left: 8px;
+}
+
+/* 基本情報・スキルサマリーの表 */
+.startable {
+  width: 100%;
+  border-collapse: collapse;
+}
+.startable td {
+  padding: 4px 10px 4px 0;
+  font-size: 11.5px;
+  vertical-align: top;
+}
+.startable td.cat {
+  font-weight: 700;
+  color: var(--sub);
+  white-space: nowrap;
+  width: 88px;
+}
+.skill {
+  display: inline-block;
+  margin: 1px 14px 1px 0;
+}
+.skill .n {
+  color: var(--ink);
+}
+.skill .yrs {
+  color: var(--accent);
+  font-weight: 700;
+}
+.skill .ref {
+  color: var(--sub);
+  font-size: 10px;
+}
+.skillhead {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10px 0 2px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 案件カード */
+.work {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 20px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.work.featured {
+  border: 2px solid var(--accent);
+  background: linear-gradient(
+    0deg,
+    rgba(36, 86, 214, 0.025),
+    rgba(36, 86, 214, 0.025)
+  );
+}
+.work-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.work-no {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 11px;
+  border-radius: 6px;
+  padding: 1px 8px;
+  flex: none;
+}
+.work-title {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.work-period {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--sub);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.work-sub {
+  font-size: 11px;
+  color: var(--sub);
+  margin: 3px 0 6px;
+}
+.work-sub b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 20px;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 0 8px;
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+.badge.now {
+  background: var(--accent);
+  color: #fff;
+}
+.work p.desc {
+  font-size: 11.5px;
+  margin-bottom: 5px;
+}
+.work ul {
+  margin: 2px 0 6px 0;
+  padding-left: 0;
+  list-style: none;
+}
+.work ul li {
+  font-size: 11.5px;
+  padding-left: 13px;
+  position: relative;
+  margin-bottom: 1px;
+}
+.work ul li::before {
+  content: "・";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.impact {
+  color: var(--accent);
+  font-weight: 700;
+}
+.result {
+  background: var(--accent-soft);
+  border-radius: 7px;
+  padding: 7px 10px;
+  margin-top: 6px;
+}
+.result .rt {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.result p,
+.result li {
+  font-size: 11px;
+}
+.tags {
+  margin-top: 7px;
+}
+.tag {
+  display: inline-block;
+  background: #f1f4f9;
+  border-radius: 5px;
+  font-size: 9.5px;
+  color: var(--sub);
+  font-weight: 600;
+  padding: 1px 7px;
+  margin: 2px 3px 0 0;
+}
+.proc {
+  font-size: 10px;
+  color: var(--sub);
+  margin-top: 6px;
+}
+.proc b {
+  color: var(--accent);
+}
+
+/* 最後の案件カードの下に置く注記（カードの外） */
+.worknote {
+  font-size: 10.5px;
+  color: var(--sub);
+  margin: -12px 0 0;
+  break-before: avoid;
+  page-break-before: avoid;
+}
+
+footer.doc {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 11px;
+  color: var(--sub);
+}
+footer.doc a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* フローティングボタン群（印刷時は非表示） */
+.fab-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.fab {
+  display: inline-block;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+.fab:hover {
+  transform: translateY(-2px);
+}
+.fab-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(36, 86, 214, 0.35);
+}
+.fab-primary:hover {
+  box-shadow: 0 10px 26px rgba(36, 86, 214, 0.45);
+}
+.fab-ghost {
+  background: #fff;
+  color: var(--accent);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 4px 14px rgba(26, 35, 51, 0.12);
+}
+.fab-ghost:hover {
+  border-color: var(--accent);
+}
+@media print {
+  .fab-stack {
+    display: none;
+  }
+}
+
+/* 図版のクリック拡大（タイムライン用） */
+.zoomable {
+  position: relative;
+  cursor: zoom-in;
+}
+.zoomable-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 10px;
+  color: var(--sub);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  pointer-events: none;
+}
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(22, 32, 58, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.zoom-panel {
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  width: min(1500px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 32px 28px 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.zoom-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 999px;
+  background: #f1f4f9;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+}
+.zoom-close:hover {
+  background: var(--line);
+}
+.zoom-body {
+  min-width: 900px; /* 狭い画面では横スクロールで読める */
+}
+@media print {
+  .zoomable {
+    cursor: default;
+  }
+  .zoomable-hint,
+  .zoom-overlay {
+    display: none;
+  }
+}

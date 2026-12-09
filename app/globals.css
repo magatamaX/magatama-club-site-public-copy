@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/*
+ * ブランドトークン（Tailwindユーティリティとして使える: text-ink, bg-accent 等）
+ * 注意: (sheet) のA4印刷ページはこのファイルを読み込まない（独自のsheet.cssを維持）
+ */
+@theme {
+  --color-ink: #16203a;
+  --color-sub: #5a6578;
+  --color-accent: #2456d6;
+  --color-accent-dark: #1c44ab;
+  --color-accent-soft: #eef3fd;
+  --color-line: #e3e7ee;
+  --color-tint: #f6f8fc;
+  --font-sans:
+    "ryo-gothic-plusn", "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+
+/* Tailwindで表現しづらい装飾のみここに残す */
+.hero-bg {
+  background:
+    radial-gradient(
+      900px 420px at 85% -10%,
+      rgba(36, 86, 214, 0.08),
+      transparent 65%
+    ),
+    radial-gradient(
+      700px 380px at -10% 30%,
+      rgba(36, 86, 214, 0.05),
+      transparent 60%
+    ),
+    #ffffff;
+}
