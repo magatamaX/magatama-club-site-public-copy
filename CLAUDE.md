@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-> これは公開用のコピーです。運用中のリポジトリ（非公開）にある職務経歴の中身、一部のスキル、作業ルールは含めていません。職務経歴書のページの案件は架空のサンプルです。以下の説明は運用中のリポジトリのもので、案件の件数（23件）、`main` の保護、Vercel の設定は、運用中のリポジトリを指します。くわしくは README.md を見てください。
+> これは公開用のコピーです。運用中のリポジトリ（非公開）にある職務経歴の中身と、一部のスキル・作業ルールは含めていません。職務経歴書のページの案件は架空のサンプルです。以下の説明は運用中のリポジトリのもので、案件の件数（23件）、`main` の保護、Vercel の設定は、運用中のリポジトリを指します。くわしくは README.md を見てください。
 
 ## What this is
 
@@ -54,7 +54,6 @@ Contact form (`/contact` → `POST /api/contact`, public, noindex):
 
 - **Flow** — `components/contact-form.tsx` (client, `react-hook-form`) validates with the same `parseContactInput` the API uses (as a custom resolver; the form is `noValidate`, so do not rely on browser validation) and posts JSON; `app/api/contact/route.ts` validates (`lib/contact.ts`), drops bots (honeypot field `website` → fake success, in-memory rate limit, Cloudflare Turnstile via `lib/turnstile.ts`), then sends via the Resend REST API with plain `fetch` (`lib/mail.ts`, no SDK): one notification to `CONTACT_TO` (Reply-To = the sender) and one auto-reply to the sender.
 - **Abuse guards** — the auto-reply is a fixed text and must **never echo user input** (name included), otherwise the form becomes a relay for spam to third-party addresses. Suspicious content (`assessContact`: no Japanese, 3+ URLs, sales/spam phrases) is still delivered, tagged `【要確認】` in the subject, without an auto-reply. Auto-replies are capped at 20/day (`lib/contact-limits.ts`, in-memory, best effort) so the Resend free quota (100/day, notification + reply combined) is left for notifications.
-- **Cost** — Resend free plan with **no payment method on file** (over-quota sends are rejected with 429, never billed), Turnstile free, Vercel Hobby. Do not add a paid dependency here without asking.
 - **Env** — `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (see `.env.example`). If any is missing the page shows a mail link instead of the form and the API returns 503, so a deploy without them is safe. The production Turnstile widget only accepts `magatama.club`; locally use Cloudflare's published test keys.
 - **Analytics** — on success the form fires the GA4 event `generate_lead` with only the inquiry type (no personal data). `/contact` shares the `(home)` layout, so GA4 loads there too.
 - Logs must not contain personal data (`contact: sent type=… suspicious=… autoReply=…` only).

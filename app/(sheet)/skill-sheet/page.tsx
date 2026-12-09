@@ -117,22 +117,22 @@ const TIMELINE_ROWS: TimelineRow[] = [
     label: "01 (株)サンプルA｜天体観測の記録サイト",
     maskedLabel: "01 天文機材（サンプル）｜記録サイト",
     featured: true,
-    start: "2024.01",
+    start: "2024.03",
     end: null,
   },
   {
     label: "02 サンプルB｜家庭菜園アプリ",
     maskedLabel: "02 園芸用品（サンプル）｜記録アプリ",
     featured: false,
-    start: "2020.10",
-    end: "2023.06",
+    start: "2020.11",
+    end: "2023.09",
   },
   {
     label: "03 サンプルC｜蔵書検索",
     maskedLabel: "03 図書館システム（サンプル）｜蔵書検索",
     featured: false,
-    start: "2016.04",
-    end: "2021.03",
+    start: "2016.05",
+    end: "2021.02",
   },
 ];
 
@@ -391,16 +391,16 @@ export default async function SkillSheet({
           <span className="work-no">01</span>
           <span className="work-title">
             {p(
-              "天体観測の記録サイト「サンプルスター」の開発",
-              "天体観測の記録サイトの開発",
+              "（サンプル）天体観測の記録サイト「サンプルスター」の開発",
+              "（サンプル）天体観測の記録サイトの開発",
             )}
           </span>
           <span className="badge now">継続中</span>
-          <span className="work-period">2024.01 〜 現在</span>
+          <span className="work-period">2024.03 〜 現在</span>
         </div>
         <div className="work-sub">
           <b>{n("株式会社サンプルA")}</b>
-          ｜業務委託｜チーム4名｜フロントエンド
+          ｜業務委託｜チーム7名｜フロントエンド
         </div>
         <p className="desc">
           （サンプル）観測した日時と天体を記録して、一覧と星図で振り返るサイト。
@@ -427,17 +427,19 @@ export default async function SkillSheet({
       <div className="work">
         <div className="work-head">
           <span className="work-no">02</span>
-          <span className="work-title">家庭菜園の栽培記録アプリの開発</span>
-          <span className="work-period">2020.10 〜 2023.06（33ヶ月）</span>
+          <span className="work-title">
+            （サンプル）家庭菜園の栽培記録アプリの開発
+          </span>
+          <span className="work-period">2020.11 〜 2023.09（35ヶ月）</span>
         </div>
         <div className="work-sub">
           <b>{n("サンプルB株式会社")}</b>
-          ｜業務委託｜チーム3名｜モバイルアプリ
+          ｜業務委託｜チーム2名｜モバイルアプリ
         </div>
         <p className="desc">
           （サンプル）種まきから収穫までを、写真つきで記録するスマートフォン向けのアプリ。
         </p>
-        <Tags items={["TypeScript", "React Native"]} />
+        <Tags items={["Kotlin", "Swift"]} />
         <p className="proc">
           工程: コード <b>●</b>｜単体テスト <b>●</b>
         </p>
@@ -447,12 +449,14 @@ export default async function SkillSheet({
       <div className="work">
         <div className="work-head">
           <span className="work-no">03</span>
-          <span className="work-title">図書館の蔵書検索の画面の刷新</span>
-          <span className="work-period">2016.04 〜 2021.03（60ヶ月）</span>
+          <span className="work-title">
+            （サンプル）図書館の蔵書検索の画面の刷新
+          </span>
+          <span className="work-period">2016.05 〜 2021.02（58ヶ月）</span>
         </div>
         <div className="work-sub">
           <b>{n("サンプルC合同会社")}</b>
-          ｜業務委託｜チーム6名｜フロントエンド
+          ｜業務委託｜チーム9名｜フロントエンド
         </div>
         <p className="desc">
           （サンプル）蔵書を検索して予約する画面を、新しい構成に作り替える案件。
