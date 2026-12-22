@@ -8,7 +8,7 @@ import { BIRTH, BIRTH_LABEL, MASK } from "./mask";
 export const dynamic = "force-dynamic";
 
 /** 経歴内容の最終更新日（案件を追記・修正したらここを更新する） */
-const CONTENT_UPDATED = "2026年12月9日";
+const CONTENT_UPDATED = "2026年12月14日";
 
 /** 閲覧時点の日付（JST） */
 function todayJP(): string {
@@ -501,7 +501,7 @@ export default async function SkillSheet({
           <tr>
             <td className="cat">バックエンド</td>
             <td>
-              <Skill name="Node.js（Hono + Prisma）：API・ユースケース層・リポジトリ層の実装、統合テスト" />
+              <Skill name="Node.js（Hono + Prisma）：APIの実装とテスト" />
             </td>
           </tr>
           <tr>

@@ -20,6 +20,8 @@ const PUBLIC_PATHS = new Set([
   // お問い合わせフォーム（誰でも送れる。検索エンジンには載せない）
   "/contact",
   "/api/contact",
+  // AI チャットの受け口（誰でも送れる。検索エンジンには載せない）
+  "/api/chat",
 ]);
 
 // 検索エンジンに読ませる公開パス（noindexを付けない）

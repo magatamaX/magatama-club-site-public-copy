@@ -186,6 +186,8 @@ h2.sec .note {
   border-radius: 10px;
   padding: 11px 14px;
   margin-bottom: 20px;
+  /* #work-01 のようなリンクで飛んできたとき、カードの上に少し余白を残す */
+  scroll-margin-top: 16px;
   break-inside: avoid;
   page-break-inside: avoid;
 }

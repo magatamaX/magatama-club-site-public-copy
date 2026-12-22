@@ -66,6 +66,7 @@ describe("公開パス", () => {
     "/api/logout",
     "/contact",
     "/api/contact",
+    "/api/chat",
   ])("%s は未認証でも通す", async (path) => {
     const res = await middleware(req(path));
     expect(res!.status).toBe(200);
@@ -84,8 +85,8 @@ describe("公開パス", () => {
     expect(res!.headers.get("x-robots-tag")).toBe("noindex, nofollow");
   });
 
-  it.each(["/contact", "/api/contact"])(
-    "%s にはnoindexを付与する（お問い合わせフォームは検索に載せない）",
+  it.each(["/contact", "/api/contact", "/api/chat"])(
+    "%s にはnoindexを付与する（お問い合わせフォームと AI チャットの受け口は検索に載せない）",
     async (path) => {
       const res = await middleware(req(path));
       expect(res!.headers.get("x-robots-tag")).toBe("noindex, nofollow");
@@ -107,6 +108,14 @@ describe("保護パス", () => {
     const url = new URL(res!.headers.get("location")!);
     expect(url.pathname).toBe("/login");
     expect(url.searchParams.get("from")).toBe("/skill-sheet");
+  });
+
+  it("自己紹介スライド（/intro）も、未認証なら /login へ", async () => {
+    const res = await middleware(req("/intro"));
+    expect(res!.status).toBe(307);
+    const url = new URL(res!.headers.get("location")!);
+    expect(url.pathname).toBe("/login");
+    expect(url.searchParams.get("from")).toBe("/intro");
   });
 
   it("?token= は特別扱いしない（旧アクセスリンクは廃止）", async () => {

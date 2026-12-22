@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { AdobeFonts } from "@/components/adobe-fonts";
+import { ChatLauncher } from "@/components/chat-launcher";
 import { VercelInsights } from "@/components/vercel-insights";
+import { getChatSiteKey } from "@/lib/chat/config";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -24,11 +26,15 @@ export default function HomeLayout({
   children: React.ReactNode;
 }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  // AI チャット（右下のアイコン）。受け口の設定がそろっているときだけ出す。
+  // そろっていなければ、何も出さない（準備が済む前にデプロイしても、サイトの見た目は変わらない）
+  const chatSiteKey = getChatSiteKey();
   return (
     <html lang="ja" className="scroll-smooth">
       <body className="bg-white font-sans leading-relaxed text-ink antialiased">
         <AdobeFonts />
         {children}
+        {chatSiteKey && <ChatLauncher siteKey={chatSiteKey} />}
         <VercelInsights />
       </body>
       {/* GA4は公開トップのみ（/skill-sheet・/loginでは計測しない） */}

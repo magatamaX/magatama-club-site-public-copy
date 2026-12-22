@@ -6,7 +6,7 @@ import type { MetadataRoute } from "next";
  * 「更新した」と申告することになる。Googleは不正確な lastmod を無視するため、
  * **公開トップの内容を変えたときだけ**この日付を更新すること。
  */
-const TOP_PAGE_UPDATED = "2026-12-03";
+const TOP_PAGE_UPDATED = "2026-12-14";
 
 /**
  * sitemap.xml（/sitemap.xml として配信される）

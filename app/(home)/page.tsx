@@ -125,8 +125,7 @@ export default async function Home() {
               Hizaki）
             </p>
             <p className="mb-8 max-w-[720px] text-sm text-sub md:text-[15.5px]">
-              Web開発歴12年。直近ではB2B
-              SaaSの新規開発（0→1）で、メイン開発者として立ち上げ期からリリースまでを担当しました。Claude
+              Web開発歴12年。直近では6〜7名のチームにおいて、新規SaaSの立ち上げ期からリリースまでの開発を担当しました。Claude
               Code等によるAI駆動開発は「使う」だけでなく、
               <strong className="font-bold text-accent">
                 チーム向けの規約・カスタムスキル群の設計まで実務で担当
@@ -154,7 +153,7 @@ export default async function Home() {
                 {
                   no: "01.",
                   title: "フルスタックSaaS開発",
-                  body: "フロント（Next.js / Nuxt）からバックエンド（Hono + Prisma）まで。APIのユースケース層・リポジトリ層の実装、DBスキーマ設計、帳票PDF生成基盤、電子署名・決済等の外部連携、テスト基盤とCIの整備、0→1立ち上げ。",
+                  body: "フロント（Next.js / Nuxt）からバックエンド（Hono + Prisma）まで。APIの実装、DB設計、帳票PDF生成、電子署名・決済等の外部連携、テスト基盤とCIの整備、0→1立ち上げ。",
                 },
                 {
                   no: "02.",
@@ -202,7 +201,7 @@ export default async function Home() {
                   </span>
                   し、チームのAI駆動開発環境を構築。単体／統合／E2Eの三層テスト基盤も見本テストとあわせて整備し、メンバーが同じ形で書ける土台をつくった。機能面ではフロントからAPIサーバー（Hono
                   +
-                  Prisma）のユースケース層・リポジトリ層、DBスキーマ設計までを横断し、帳票PDFの発行基盤や、図面に注釈を書き込めるPDF・画像ビューアーなどを開発。チームとともにリリースまでを担った。
+                  Prisma）・DBまでを横断し、帳票PDFの発行や、図面に注釈を書き込めるPDF・画像ビューアーなどを開発。チームとともにリリースまでを担った。
                 </p>
                 <Tags
                   items={[

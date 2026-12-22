@@ -1,6 +1,19 @@
 @import "tailwindcss";
 
 /*
+ * docs/ は、クラス名を探す対象から外す。
+ * Tailwind は .gitignore に無いファイルをすべて走査する。docs/ のうち AI チャットの文書
+ * （docs/AIチャット公開文書/）だけは Git で追跡しているので、何もしないと走査の対象になる。
+ */
+@source not "../docs";
+/*
+ * AI チャットの索引（文書の本文が入っている）と、評価の質問も、同じ理由で外す。
+ * 文書や質問の言葉がクラス名と重なっても、CSS が変わらないようにする。
+ */
+@source not "../lib/chat/index.generated.json";
+@source not "../evals";
+
+/*
  * ブランドトークン（Tailwindユーティリティとして使える: text-ink, bg-accent 等）
  * 注意: (sheet) のA4印刷ページはこのファイルを読み込まない（独自のsheet.cssを維持）
  */

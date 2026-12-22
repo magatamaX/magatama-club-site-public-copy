@@ -4,4 +4,8 @@ node_modules/
 .vercel
 .DS_Store
 .credentials-*
-docs/
+# docs/ は、手元の文書（面談メモ、計画書など）。追跡しない。
+# 例外: AI チャットが根拠にする文書だけは追跡する（公開したものとして扱う）。
+# 「docs/」のままでは、下の「!」の行が効かないので、「docs/*」と書く
+docs/*
+!docs/AIチャット公開文書/

@@ -7,11 +7,14 @@
     "start": "next start -p 5963",
     "lint": "eslint .",
     "test": "vitest run",
+    "chat:docs": "CHAT_DOCS_WRITE=1 vitest run tests/chat-docs.test.ts && pnpm chat:index",
+    "chat:index": "CHAT_INDEX_WRITE=1 vitest run tests/chat-index.test.ts",
     "users": "node scripts/manage-users.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@next/third-parties": "^15.5.20",
     "@vercel/analytics": "^2.0.1",
     "@vercel/edge-config": "^1.4.3",

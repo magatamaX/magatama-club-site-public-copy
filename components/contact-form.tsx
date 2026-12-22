@@ -15,6 +15,7 @@ import {
   type ContactField,
   type InquiryType,
 } from "@/lib/contact";
+import { TURNSTILE_SRC } from "@/lib/turnstile-client";
 
 /**
  * お問い合わせフォーム本体。
@@ -24,27 +25,6 @@ import {
  * - 人かどうかの確認に Cloudflare Turnstile を使う（結果のトークンを一緒に送り、受け口が確かめる）
  * - 送信が成功したら、GA4 のイベント generate_lead を送る（ご用件の区分だけ。個人情報は送らない）
  */
-
-type TurnstileApi = {
-  render: (
-    el: HTMLElement,
-    options: {
-      sitekey: string;
-      language?: string;
-      callback: (token: string) => void;
-      "expired-callback": () => void;
-      "error-callback": () => void;
-    },
-  ) => string;
-  reset: (id: string) => void;
-  remove: (id: string) => void;
-};
-
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
-  }
-}
 
 type FormValues = {
   type: InquiryType | "";
@@ -66,9 +46,6 @@ const resolver: Resolver<FormValues> = async (values) => {
   }
   return { values: {}, errors };
 };
-
-const TURNSTILE_SRC =
-  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 const ERROR_MESSAGES: Record<string, string> = {
   invalid: "入力内容をご確認ください。",

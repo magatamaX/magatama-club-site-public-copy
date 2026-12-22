@@ -4,3 +4,8 @@ pnpm-lock.yaml
 .vercel
 .claude
 .credentials-*
+# AI チャットの文書。Obsidian でも直すので、整形の検査の対象にしない
+docs/AIチャット公開文書/
+# AI チャットの索引と、評価に使う質問のベクトル。自動で作るファイル（pnpm chat:index）
+lib/chat/index.generated.json
+evals/chat/retrieval-vectors.generated.json
