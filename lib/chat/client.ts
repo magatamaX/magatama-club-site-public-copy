@@ -157,7 +157,8 @@ export function failureFromResponse(
     case "not_configured":
       return "unavailable";
   }
-  // 受け口より手前（Vercel Firewall の回数制限など）が断ったときは、JSON が付かない
+  // 受け口より手前が断ったときは、受け口の形の応答（error が文字列）が付かない。状態コードで判断する。
+  // Vercel Firewall の回数制限は、429 と、error がオブジェクトの JSON（{"error":{"code":"429",…}}）を返す
   if (status === 429) return "rate_limited";
   if (status === 413) return "too_long";
   return "unavailable";
@@ -290,7 +291,7 @@ export async function requestChat(
       const json = (await response.json()) as { error?: unknown };
       if (typeof json.error === "string") error = json.error;
     } catch {
-      // JSON でない応答（手前の仕組みが断ったとき）。状態コードだけで判断する
+      // JSON でない応答（手前の仕組みが断ったとき、など）。状態コードだけで判断する
     }
     throw new ChatRequestError(failureFromResponse(response.status, error));
   }

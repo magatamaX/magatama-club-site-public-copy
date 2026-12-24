@@ -69,7 +69,7 @@ const FILE: IndexFile = {
     {
       file: "稼働の条件.md",
       title: "稼働の条件",
-      body: "週5日まで",
+      body: "スポット（単発）のご依頼",
       expires: "2027-02-05",
     },
   ],
@@ -239,7 +239,7 @@ describe("Claude に渡すものの組み立て", () => {
     ]);
     expect(system[0].text).toBe(SYSTEM_INSTRUCTIONS);
     expect(system[1].text).toContain("## 文書: プロフィール");
-    expect(system[1].text).toContain("週5日まで");
+    expect(system[1].text).toContain("スポット（単発）のご依頼");
     expect(system[2].text).toContain("日崎の年齢: 36歳");
     // 日付で変わるものは、キャッシュに載せる部分に入れない
     expect(system[0].text + system[1].text).not.toContain("2026年12月22日");
@@ -406,7 +406,7 @@ describe("質問に答える", () => {
       "text",
     ]);
     // 期限の内なので、稼働の条件も渡している
-    expect(JSON.stringify(sent?.system)).toContain("週5日まで");
+    expect(JSON.stringify(sent?.system)).toContain("スポット（単発）のご依頼");
   });
 
   it("モデルが断ったとき、上限で切れたときは、終わり方で知らせる", async () => {

@@ -8,7 +8,7 @@ import { BIRTH, BIRTH_LABEL, MASK } from "./mask";
 export const dynamic = "force-dynamic";
 
 /** 経歴内容の最終更新日（案件を追記・修正したらここを更新する） */
-const CONTENT_UPDATED = "2026年12月14日";
+const CONTENT_UPDATED = "2026年12月24日";
 
 /** 閲覧時点の日付（JST） */
 function todayJP(): string {

@@ -226,7 +226,7 @@ describe("受け口が断ったときの応答を、理由に直す", () => {
     expect(failureFromResponse(403, "turnstile_failed")).toBe("verification");
   });
 
-  it("JSON が付かない応答は、状態コードで判断する", () => {
+  it("受け口の形の error が付かない応答は、状態コードで判断する", () => {
     expect(failureFromResponse(429)).toBe("rate_limited");
     expect(failureFromResponse(413)).toBe("too_long");
     expect(failureFromResponse(500)).toBe("unavailable");
@@ -365,7 +365,16 @@ describe("質問を送る", () => {
         Response.json({ ok: false, error: "not_configured" }, { status: 503 }),
         "unavailable",
       ],
-      // 受け口より手前が断ったとき（JSON でない本文）
+      // 受け口より手前が断ったとき。Vercel Firewall の回数制限は、error がオブジェクトの JSON を返す
+      // （2026-12-22 に、本番で見た形）
+      [
+        Response.json(
+          { error: { code: "429", message: "Too Many Requests", id: "x" } },
+          { status: 429 },
+        ),
+        "rate_limited",
+      ],
+      // JSON でない本文
       [new Response("Too Many Requests", { status: 429 }), "rate_limited"],
       [new Response("<html>", { status: 502 }), "unavailable"],
     ];
